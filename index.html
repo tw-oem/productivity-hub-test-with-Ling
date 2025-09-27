@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Productivity Hub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="panel panel--left">
+      <section class="card todo-card" aria-labelledby="todo-title">
+        <header class="card__header card__header--split">
+          <h1 id="todo-title">待辦清單</h1>
+          <span class="todo__counter" aria-live="polite">剩餘 <strong>0</strong> 件</span>
+        </header>
+        <div class="card__body">
+          <form class="todo__form" autocomplete="off">
+            <label class="sr-only" for="todo-input">新增待辦事項</label>
+            <input id="todo-input" name="todo" type="text" placeholder="輸入待辦事項..." maxlength="120">
+            <button type="submit" class="btn-primary">新增</button>
+          </form>
+          <ul class="todo__list" aria-live="polite">
+            <li class="todo__empty">目前沒有待辦事項，開始新增一項吧！</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="card pomodoro-card" aria-labelledby="pomodoro-title">
+        <header class="card__header card__header--split">
+          <h2 id="pomodoro-title">番茄鐘</h2>
+          <span class="pomodoro__status" aria-live="polite">準備開始專注時段。</span>
+        </header>
+        <div class="card__body pomodoro">
+          <div class="pomodoro__modes" role="tablist" aria-label="番茄鐘模式">
+            <button class="pill pill--active" type="button" data-mode="work" role="tab" aria-selected="true">專注 25:00</button>
+            <button class="pill" type="button" data-mode="break" role="tab" aria-selected="false">休息 05:00</button>
+          </div>
+          <div class="pomodoro__display">
+            <span class="pomodoro__time" aria-live="polite">25:00</span>
+          </div>
+          <div class="pomodoro__controls">
+            <button type="button" data-control="start" class="btn-primary">開始</button>
+            <button type="button" data-control="pause" disabled>暫停</button>
+            <button type="button" data-control="reset" disabled>重設</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section class="panel panel--right">
+      <section class="card notes-card" aria-labelledby="notes-title">
+        <header class="card__header">
+          <h2 id="notes-title">Markdown 筆記</h2>
+        </header>
+        <div class="card__body notes">
+          <div class="notes__editor">
+            <label class="notes__label" for="md-input">筆記輸入</label>
+            <textarea id="md-input" spellcheck="false" placeholder="# 今天的計劃&#10;- 條列待辦&#10;- 撰寫筆記"></textarea>
+          </div>
+          <div class="notes__preview" aria-live="polite">
+            <p class="notes__placeholder">Markdown 內容會即時顯示在這裡。</p>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
